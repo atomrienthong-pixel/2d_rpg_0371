@@ -1,26 +1,23 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
     [SerializeField]
-    private Rigidbody2D rd;
+    private Rigidbody2D rb;
 
-    [SerializedField]
+    [SerializeField]
     private InputAction moveAction;
 
-    [SerializedField]
-    private Vector2 moveVaule;
+    [SerializeField]
+    private Vector2 moveValue;
 
-    [SerializedField]
-    private int moveSpeed;
+    [SerializeField]
+    private int moveSpeed = 7;
 
     public static Player instance;
-    private Func<Rigidbody2D> rb;
-    private InputAction moveAction;
 
-    private void Awake()
+    void Awake()
     {
         instance = this;
     }
@@ -29,11 +26,10 @@ public class Player : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
 
-        rb = GetComponent<Rigidbody2D>;
+        rb = GetComponent<Rigidbody2D>();
         moveAction = InputSystem.actions.FindAction("Move");
     }
 
-    // Update is called once per frame
     void Update()
     {
         Move();
@@ -41,6 +37,7 @@ public class Player : MonoBehaviour
 
     private void Move()
     {
-        moveValue = moveAction.ReadVaile
+        moveValue = moveAction.ReadValue<Vector2>();
+        rb.linearVelocity = moveValue * moveSpeed;
     }
 }

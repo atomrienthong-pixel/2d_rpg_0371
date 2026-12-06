@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7727832962384200542}
   - component: {fileID: 5645096483368556377}
   - component: {fileID: 2200364536590294596}
+  - component: {fileID: 4815162342108150001}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -156,4 +157,19 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
+--- !u!114 &4815162342108150001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285472355533370718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6baa18714b29adf4dbf879d5d300552b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 2200364536590294596}
+  moveValue: {x: 0, y: 0}
+  moveSpeed: 7
