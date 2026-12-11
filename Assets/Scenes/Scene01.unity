@@ -12938,6 +12938,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3934983617844777420, guid: 7466a462b8a97f44eb1b7e80fb98b1d5, type: 3}
+      propertyPath: theMap
+      value: 
+      objectReference: {fileID: 1661609815}
+    - target: {fileID: 3934983617844777420, guid: 7466a462b8a97f44eb1b7e80fb98b1d5, type: 3}
       propertyPath: areaExits.Array.size
       value: 1
       objectReference: {fileID: 0}
