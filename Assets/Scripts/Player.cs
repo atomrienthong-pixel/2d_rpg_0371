@@ -17,6 +17,8 @@ public class Player : MonoBehaviour
 
     public static Player instance;
 
+    private Animator animator;
+
     void Awake()
     {
         instance = this;
@@ -27,6 +29,7 @@ public class Player : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
         moveAction = InputSystem.actions.FindAction("Move");
     }
 
@@ -39,6 +42,15 @@ public class Player : MonoBehaviour
     {
         moveValue = moveAction.ReadValue<Vector2>();
         rb.linearVelocity = moveValue * moveSpeed;
+
+        animator.SetFloat("MoveX", moveValue.x);
+        animator.SetFloat("MoveY", moveValue.y);
+
+        if (moveValue != Vector2.zero)
+        {
+            animator.SetFloat("LastMoveX", moveValue.x);
+            animator.SetFloat("LastMoveY", moveValue.y);
+        }
 
         ClampPositiom();
     }
