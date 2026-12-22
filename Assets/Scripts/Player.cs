@@ -18,11 +18,16 @@ public class Player : MonoBehaviour
     [SerializeField]
     private Animator anim;
 
+    [SerializeField]
+    private bool canMove;
+    public bool CanMove { get { return canMove; } set { canMove = value; } }
+
     public static Player instance;
 
     void Awake()
     {
         instance = this;
+        canMove = true;
     }
 
     void Start()
